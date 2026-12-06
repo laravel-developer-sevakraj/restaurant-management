@@ -1,14 +1,17 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Admin;
 
+use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+ use App\Models\Reservation;
 
-use App\Models\Reservation;
 
 class ReservationController extends Controller
 {
-      public function store(Request $request)
+
+
+       public function store(Request $request)
 {
     $request->validate([
         'name' => 'required',
@@ -30,7 +33,16 @@ class ReservationController extends Controller
     ]);
 
     return redirect()->back()->with('success', 'Reservation submitted successfully!');
+   }
+   
+    
+
+    public function index()
+{
+    $reservations = Reservation::latest()->get();
+
+    return view('admin.reservations.index', compact('reservations'));
 }
 
-}
 
+}

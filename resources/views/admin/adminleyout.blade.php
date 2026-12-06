@@ -202,29 +202,29 @@
 
             <p class="sidebar-heading">Main Menu</p>
 
-            <a href="{{ url('/admin') }}">
+            <a href="{{ url('/admin/index') }}">
                 <i class="bi bi-house-door"></i>
                 Dashboard
             </a>
 
-            <a href="{{ url('/admin/bookings') }}">
+            <a href="{{ url('/admin/orders') }}">
                 <i class="bi bi-calendar-check"></i>
-                Bookings
+                Orders 
             </a>
 
-            <a href="{{ url('/admin/contactst') }}">
-                <i class="bi bi-people"></i>
-                Users
-            </a>
+             <a href="{{ route('admin.reservations.index') }}">
+                  <i class="bi bi-calendar-check"></i>
+                  Reservations
+                 </a>
 
             <a href="{{ url('/admin/contacts') }}">
                 <i class="bi bi-envelope"></i>
                 Contacts
             </a>
 
-            <a href="{{ url('/admin/settings') }}">
-                <i class="bi bi-gear"></i>
-                Settings
+            <a href="{{ url('/') }}">
+                <i class="bi bi-house-door"></i>
+                Home Page
             </a>
 
             <p class="sidebar-heading mt-4">Account</p>

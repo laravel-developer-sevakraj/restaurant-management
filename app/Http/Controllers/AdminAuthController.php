@@ -15,34 +15,34 @@ class AdminAuthController extends Controller
 
     // Login process
     public function login(Request $request)
-    {
-        $credentials = $request->validate([
-            'email' => ['required', 'email'],
-            'password' => ['required'],
-        ]);
+{
+    $credentials = $request->validate([
+        'email' => ['required', 'email'],
+        'password' => ['required'],
+    ]);
 
-        if (Auth::attempt($credentials)) {
+    if (Auth::guard('admin')->attempt($credentials)) {
 
-            $request->session()->regenerate();
+        $request->session()->regenerate();
 
-            return redirect()->route('admin.index');
-        }
-
-        return back()->withErrors([
-            'email' => 'Email ya password galat hai.',
-        ])->onlyInput('email');
+        return redirect()->route('admin.index');
     }
+
+    return back()->withErrors([
+        'email' => 'Email ya password galat hai.',
+    ])->onlyInput('email');
+}
 
     // Logout process
-    public function logout(Request $request)
-    {
-        Auth::logout();
+   public function logout(Request $request)
+{
+    Auth::guard('admin')->logout();
 
-        $request->session()->invalidate();
+    $request->session()->invalidate();
 
-        $request->session()->regenerateToken();
+    $request->session()->regenerateToken();
 
-        return redirect()->route('admin.login');
-    }
+    return redirect()->route('admin.login');
+}
 }
 

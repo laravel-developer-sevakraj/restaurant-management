@@ -107,7 +107,7 @@
                      <li><a href="/about"><i class="fas fa-chevron-right"></i>About Us</a></li>
                      <li><a href="/menu"><i class="fas fa-chevron-right"></i>Our Menu</a></li>
                      <li><a href="/reservation"><i class="fas fa-chevron-right"></i>Reservation</a></li>
-                     <li><a href="/blog"><i class="fas fa-chevron-right"></i>Blog</a></li>
+                     <li><a href="#blog"><i class="fas fa-chevron-right"></i>Blog</a></li>
                      <li><a href="/contact"><i class="fas fa-chevron-right"></i>Contact</a></li>
                   </ul>
                </div>

@@ -1,17 +1,21 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Admin;
 
+use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use App\Models\order;
-class orderController extends Controller
+use App\Models\Order;
+
+class OrderController extends Controller
 {
-    public function order(){
+    public function order()
+    {
         return view('order');
     }
-     public function store(Request $request)
+
+    public function store(Request $request)
     {
-        order::create([
+        Order::create([
             'name' => $request->name,
             'email' => $request->email,
             'phone' => $request->phone,
@@ -23,4 +27,10 @@ class orderController extends Controller
         return back()->with('success', 'Order successfully placed!');
     }
 
+    public function index()
+    {
+        $orders = Order::latest()->get();
+
+        return view('admin.orders.index', compact('orders'));
+    }
 }

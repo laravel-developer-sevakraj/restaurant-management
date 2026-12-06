@@ -2,10 +2,10 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\AdminController;
-use App\Http\Controllers\orderController;
 use App\Http\Controllers\AdminAuthController;
 use App\Http\Controllers\Admin\ContactsController;
-use App\Http\Controllers\ReservationController;
+use App\Http\Controllers\Admin\ReservationController;
+use App\Http\Controllers\Admin\OrderController;
 
 
 Route::get('/menu', [HomeController::class, 'menu']);
@@ -15,10 +15,7 @@ Route::get('/chefs', [HomeController::class, 'chefs']);
 Route::get('/reservation', [HomeController::class, 'reservation']);
 Route::get('/reviews', [HomeController::class, 'reviews']);
 Route::get('/contact', [HomeController::class, 'contact']);
-Route::get('/admin/index', [AdminController::class, 'index'])
- ->name('admin.index');
- Route::get('/admin/login', [AdminController::class, 'login'])
- ->name('admin.login');
+
   
 // ...  admin ke layout ke routes hai..
 
@@ -32,14 +29,14 @@ Admin Authentication
 */
 
 // Login page
+// Admin Login Routes
+
 Route::get('/admin/login', [AdminAuthController::class, 'showLogin'])
     ->name('admin.login');
 
-// Login submit
 Route::post('/admin/login', [AdminAuthController::class, 'login'])
     ->name('admin.login.submit');
 
-// Logout
 Route::post('/admin/logout', [AdminAuthController::class, 'logout'])
     ->name('admin.logout');
 
@@ -47,13 +44,6 @@ Route::post('/admin/logout', [AdminAuthController::class, 'logout'])
 
 //...end....
 
-// Data show ..
-
-Route::post('/admin/contacts', [ContactsController::class, 'index'])
-    ->name('admin.contacts.index');
-
-
-// Data show end..
 
 
 //... order
@@ -62,6 +52,10 @@ Route::get('/order', [orderController::class, 'order'])->name('order');
 
  Route::post('/order', [orderController::class, 'store'])
 ->name('order.store');
+
+Route::get('/admin/orders', [OrderController::class, 'index'])
+     ->name('admin.orders.index');
+
 
 
 // order end..
@@ -72,30 +66,22 @@ Route::get('/order', [orderController::class, 'order'])->name('order');
 Route::post('/contact/store', [HomeController::class, 'store'])
     ->name('contact.store');
 
-    // .. contact .. code end.. //
+Route::middleware('auth:admin')->prefix('admin')->group(function () {
 
+    Route::get('/index', [AdminController::class, 'index'])
+        ->name('admin.index');
 
-    // Show All Contacts....
+    Route::get('/contacts', [ContactsController::class, 'index'])
+        ->name('admin.contacts.index');
+        Route::get('/reservations', [ReservationController::class, 'index'])
+    ->name('admin.reservations.index');
 
+});
 
+// dashboard data count //
 
-// Route::get('/admin/contacts', [ContactsController::class, 'index'])
-//     ->name('admin.contacts.index');
-
-// Edit Contact
-Route::get('/admin/contacts/{id}/edit', [ContactController::class, 'editContact'])
-    ->name('admin.contacts.edit');
-
-// Update Contact
-Route::put('/admin/contacts/{id}', [ContactController::class, 'updateContact'])
-    ->name('admin.contacts.update');
-
-// Delete Contact
-Route::delete('/admin/contacts/{id}', [ContactController::class, 'deleteContact'])
-    ->name('admin.contacts.delete');
-
-
-
+Route::get('/index', [AdminController::class, 'index'])
+    ->name('admin.index');
   
 
 Route::post('/reservation/store', [ReservationController::class, 'store'])
